@@ -23,6 +23,8 @@ A library for solving LeetCode problems in Elixir.
 - [123. Best Time to Buy and Sell Stock III](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/), 2 Solutions
 - [126. Word Ladder II](https://leetcode.com/problems/word-ladder-ii/), 1 Solution
 - [128. Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/), 2 Solutions
+- [134. Gas Station](https://leetcode.com/problems/gas-station/), 1 Solution
+- [139. Word Break](https://leetcode.com/problems/word-break/), 1 Solution
 
 ## Installation (Not published yet)
 

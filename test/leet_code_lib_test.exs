@@ -96,4 +96,21 @@ defmodule LeetCodeLibTest do
     res = LeetCodeLib.longest_consecutive_1([7,1,2,3,4,5,6])
     assert res == 7
   end
+
+  test "test gas station" do
+    res = LeetCodeLib.can_complete_circuit([1,2,3,4,5], [3,5,4,1,2])
+    IO.puts("Ans: #{res}")
+  end
+
+  test "test word break" do
+    assert LeetCodeLib.word_break("leetcode", ["leet", "code"]) == true
+  end
+
+  test "test word break 2" do
+    assert LeetCodeLib.word_break("leetcodes", ["leet", "code"]) == false
+  end
+
+  test "test word break 3" do
+    assert LeetCodeLib.word_break("leetcodes", ["s", "leet", "code"]) == true
+  end
 end

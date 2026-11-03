@@ -559,4 +559,44 @@ defmodule LeetCodeLib do
     new_count = next_count(head, head_2, count)
     check_nums([head_2 | tail], new_count, max(biggest, new_count))
   end
+
+  @doc """
+  This is the solution to the Leetcode Problem 134. Gas Station.
+  """
+  @spec can_complete_circuit(gas :: [integer], cost :: [integer]) :: integer
+  def can_complete_circuit(gas, cost) do
+    n = length(gas)
+    {ind, _diff, final_diff} = Enum.reduce(Enum.with_index(Enum.zip(gas, cost)), {0, 2147483647, 0}, fn {{g, c}, i}, {min_ind, min_c, curr} ->
+      temp = curr + (g-c)
+      if temp < min_c do
+        {i, temp, temp}
+      else
+        {min_ind, min_c, temp}
+      end
+    end)
+    #IO.puts("Final: #{final_diff}")
+    cond do
+      final_diff < 0 -> -1
+      ind == n-1 -> 0
+      true -> ind+1
+    end
+  end
+
+  @doc """
+  This is the solution to the Leetcode Problem 139. Word Break.
+  """
+  @spec word_break(s :: String.t, word_dict :: [String.t]) :: boolean
+  def word_break(s, word_dict) do
+    word_set = MapSet.new(word_dict)
+    n = String.length(s)
+    Enum.reduce(1..n, [true | List.duplicate(false, n)], fn i, dp ->
+      Enum.reduce_while(Enum.with_index(Enum.slice(dp, 0..i)), dp, fn {b, j}, this ->
+        if b and MapSet.member?(word_set, String.slice(s, j..(i-1))) do
+          {:halt, List.replace_at(this, i, true)}
+        else
+          {:cont, this}
+        end
+      end)
+    end) |> List.last()
+  end
 end
