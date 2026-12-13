@@ -599,4 +599,92 @@ defmodule LeetCodeLib do
       end)
     end) |> List.last()
   end
+
+  @doc """
+  This is the solution to the Leetcode Problem 3983. Subsequence after One Replacement (the daily problem of 2026-12-11).
+  """
+  @spec can_make_subsequence(s :: String.t, t :: String.t) :: boolean
+  def can_make_subsequence(s, t) do
+    sc = List.to_tuple(String.to_charlist(s))
+    {a, e} = String.to_charlist(t) |> Enum.reduce({0, 0}, fn ch, {altered, exact} ->
+      {if altered < tuple_size(sc) and elem(sc, altered) == ch do
+        max(altered+1, exact+1)
+      else
+        max(altered, exact+1)
+      end,
+      if exact < tuple_size(sc) and elem(sc, exact) == ch do
+        exact + 1
+      else
+        exact
+      end}
+    end)
+    max(a, e) >= tuple_size(sc)
+  end
+
+  @doc """
+  This is the solution to the LeetCode problem 3732. Maximum Product of Two Elements in an Array (the daily problem of 2026-12-12).
+  """
+  @spec max_product(nums :: [integer]) :: integer
+  def max_product(nums) do
+    case Enum.reduce(nums, {0,0,0}, fn v, {n1, n2, n3} ->
+      cond do
+        abs(v) > abs(n1) -> {v, n1, n2}
+        abs(v) > abs(n2) -> {n1, v, n2}
+        abs(v) > abs(n3) -> {n1, n2, v}
+        true -> {n1, n2, n3}
+      end
+    end) do
+      {_n1, 0, 0} -> 0
+      {m1, m2, _m3} -> abs(m1)*abs(m2)*100000
+    end
+  end
+
+  @doc """
+  This is the solution to the Leetcode Problem 1844. Replace All Digits with Characters (the daily problem of 2026-12-13).
+  """
+  @spec replace_digits(s :: String.t) :: String.t
+  def replace_digits(s) do
+    String.to_charlist(s) |> Enum.chunk_every(2) |> Enum.flat_map(fn chunk ->
+      case chunk do
+        [c, offset] -> [c, c + offset - ?0]
+        [c] -> [c]
+        [] -> []
+      end
+    end) |> List.to_string()
+  end
+end
+
+defmodule ProductOfNumbers do
+  defstruct acc: [1]
+
+  @type t() :: %ProductOfNumbers {
+    acc: [integer()]
+  }
+
+  @spec init_() :: any
+  def init_() do
+    %ProductOfNumbers{}
+  end
+
+  @spec add(ob :: ProductOfNumbers.t, num :: integer) :: ProductOfNumbers.t
+  def add(_ob, num) when num == 0 do
+    %ProductOfNumbers{}
+  end
+
+  def add(ob, num) do
+    lst = hd(ob.acc)
+    %{ob | acc: [lst * num | ob.acc]}
+  end
+
+  @spec get_product(ob :: ProductOfNumbers.t, k :: integer) :: integer
+  def get_product(ob, k) do
+    if k >= length(ob.acc) do
+      0
+    else
+      div(
+        hd(ob.acc),
+        Enum.at(ob.acc, k)
+      )
+    end
+  end
 end

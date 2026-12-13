@@ -113,4 +113,26 @@ defmodule LeetCodeLibTest do
   test "test word break 3" do
     assert LeetCodeLib.word_break("leetcodes", ["s", "leet", "code"]) == true
   end
+
+  test "test product_of_numbers" do
+    p = ProductOfNumbers.init_() |> ProductOfNumbers.add(3) |> ProductOfNumbers.add(0) |> ProductOfNumbers.add(2) |> ProductOfNumbers.add(9) |> ProductOfNumbers.add(4)
+    assert ProductOfNumbers.get_product(p, 2) == 36
+  end
+
+  test "test product_of_numbers 2" do
+    p = ProductOfNumbers.init_() |> ProductOfNumbers.add(3) |> ProductOfNumbers.add(0) |> ProductOfNumbers.add(2) |> ProductOfNumbers.add(9) |> ProductOfNumbers.add(4)
+    assert ProductOfNumbers.get_product(p, 4) == 0
+  end
+
+  test "test can_make_subsequence" do
+    assert LeetCodeLib.can_make_subsequence("cat", "chat")
+  end
+
+  test "test can_make_subsequence 2" do
+    assert LeetCodeLib.can_make_subsequence("az", "bzy")
+  end
+
+  test "test replace_digits" do
+    assert LeetCodeLib.replace_digits("a1c1e") == "abcde"
+  end
 end
