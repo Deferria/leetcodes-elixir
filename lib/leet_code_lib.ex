@@ -601,6 +601,33 @@ defmodule LeetCodeLib do
   end
 
   @doc """
+  This is the solution to the Leetcode Problem 209. Minimum Size Subarray Sum.
+  """
+  @spec min_sub_array_len(target :: integer, nums :: [integer]) :: integer
+  def min_sub_array_len(target, nums) do
+    case List.to_tuple(nums) |> find_min_sub_array_len(0, target, 0, 0, 2147483647) do
+      2147483647 -> 0
+      v -> v
+    end
+  end
+
+  defp find_min_sub_array_len(tpl, curr, target, slow, fast, min_len) when tuple_size(tpl) == fast and curr == target do
+    min(min_len, fast-slow)
+  end
+
+  defp find_min_sub_array_len(tpl, curr, target, _slow, fast, min_len) when tuple_size(tpl) == fast and curr < target do
+    min_len
+  end
+
+  defp find_min_sub_array_len(tpl, curr, target, slow, fast, min_len) do
+    cond do
+      curr > target -> find_min_sub_array_len(tpl, curr - elem(tpl, slow), target, slow + 1, fast, min(min_len, fast-slow))
+      curr == target -> find_min_sub_array_len(tpl, curr + elem(tpl, fast), target, slow, fast + 1, min(min_len, fast-slow))
+      curr < target -> find_min_sub_array_len(tpl, curr + elem(tpl, fast), target, slow, fast + 1, min_len)
+    end
+  end
+
+  @doc """
   This is the solution to the Leetcode Problem 3983. Subsequence after One Replacement (the daily problem of 2026-12-11).
   """
   @spec can_make_subsequence(s :: String.t, t :: String.t) :: boolean
@@ -651,6 +678,51 @@ defmodule LeetCodeLib do
         [] -> []
       end
     end) |> List.to_string()
+  end
+
+  @doc """
+  This is the solution to the LeetCode daily problem of 2026-12-10, 2295. Replace Elements in an Array.
+  """
+  @spec array_change(nums :: [integer], operations :: [[integer]]) :: [integer]
+  def array_change(nums, operations) do
+    ops = Enum.reverse(operations) |> Enum.reduce(%{}, fn [a, b], acc ->
+      {newer, mp} = case Map.pop(acc, b) do
+        {nil, _} -> {b, acc}
+        {val, mp} -> {val, mp}
+      end
+      Map.put_new(mp, a, newer)
+    end)
+    Enum.map(nums, fn i ->
+      case Map.get(ops, i) do
+        nil -> i
+        val -> val
+      end
+    end)
+  end
+
+  @doc """
+  This is the solution to the LeetCode problem 2088. Count Fertile Pyramids in a Land (the daily problem of 2026-12-14).
+  Dynamic programming is used to count the number of fertile pyramids in a given grid. The function counts pyramids in one direction and then reverses the grid to count in the opposite direction, summing the results for the final count.
+  """
+  @spec count_pyramids(grid :: [[integer]]) :: integer
+  def count_pyramids(grid) do
+    count_pyramid_oneside(grid) + count_pyramid_oneside(Enum.reverse(grid))
+  end
+
+  defp count_pyramid_oneside(grid) do
+    [head | tail] = grid
+    n = length(head)
+    Enum.zip(tail, grid) |> Enum.scan(List.duplicate(0, n), fn {curr, prev}, dp ->
+      t = List.to_tuple(prev)
+      Enum.zip([curr, dp, [0 | dp], tl(dp) ++ [0]]) |> Enum.with_index() |> Enum.map(fn {{fert, cnt, p, f}, i} ->
+        if i != n-1 and i != 0 and fert == 1 do
+          case {elem(t, i-1), elem(t, i), elem(t, i+1)} do
+            {1, 1, 1} -> min(min(p,f), cnt) + 1
+            _ -> 0
+          end
+        else 0 end
+      end)
+    end) |> Enum.map(& &1 |> Enum.sum()) |> Enum.sum()
   end
 end
 

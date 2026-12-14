@@ -135,4 +135,36 @@ defmodule LeetCodeLibTest do
   test "test replace_digits" do
     assert LeetCodeLib.replace_digits("a1c1e") == "abcde"
   end
+
+  test "test find_min_sub_array_len" do
+    assert LeetCodeLib.min_sub_array_len(7, [2,3,4,2,4,3]) == 2
+  end
+
+  test "test find_min_sub_array_len 2" do
+    assert LeetCodeLib.min_sub_array_len(12, [1,2,3,4,5]) == 3
+  end
+
+  test "test find_min_sub_array_len 3" do
+    assert LeetCodeLib.min_sub_array_len(11, [1,2,3,4,5]) == 3
+  end
+
+  test "test find_min_sub_array_len 4" do
+    assert LeetCodeLib.min_sub_array_len(17, [1,2,3,4,5]) == 0
+  end
+
+  test "test find_min_sub_array_len 5" do
+    assert LeetCodeLib.min_sub_array_len(15, [1,2,3,4,5]) == 5
+  end
+
+  test "test find_min_sub_array_len 6" do
+    assert LeetCodeLib.min_sub_array_len(80, [10,5,13,4,8,4,5,11,14,9,16,10,20,8]) == 6
+  end
+
+  test "test array change" do
+    assert LeetCodeLib.array_change([1,2,4,6], [[1,3],[4,7],[6,1]]) == [3,2,7,1]
+  end
+
+  test "test count pyramids" do
+    assert LeetCodeLib.count_pyramids([[1, 1, 1], [1, 1, 1]]) == 2
+  end
 end

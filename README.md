@@ -6,6 +6,8 @@ A library for solving LeetCode problems in Elixir.
 
 众所周知, Elixir 是一门**函数式、动态类型、运行在 Erlang 虚拟机**上的编程语言, 其语法和特性与其他主流编程语言有很大不同. 这使得很多算法题的解法在 Elixir 中有着独特的实现方式.
 
+需要注意的是, 如下解决方法均保证可以通过 LeetCode 的所有测试用例, 但不一定是最优解法, 也不一定是最优雅的解法. 这些解法仅供参考, 以帮助读者理解 Elixir 的语法习惯和特性.
+
 ## Include
 
 目前包含的题目有: (按解决时间排序)
@@ -25,6 +27,14 @@ A library for solving LeetCode problems in Elixir.
 - [128. Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/), 2 Solutions
 - [134. Gas Station](https://leetcode.com/problems/gas-station/), 1 Solution
 - [139. Word Break](https://leetcode.com/problems/word-break/), 1 Solution
+- [209. Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/), 1 Solution
+
+以下来自 LeetCode 的每日题目:
+- [3983. Subsequence after One Replacement](https://leetcode.com/problems/subsequence-after-one-replacement/), 1 Solution
+- [3732. Maximum Product of Two Elements in an Array](https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/), 1 Solution
+- [1844. Replace All Digits with Characters](https://leetcode.com/problems/replace-all-digits-with-characters/), 1 Solution
+- [2295. Replace Elements in an Array](https://leetcode.com/problems/replace-elements-in-an-array/), 1 Solution
+- [2088. Count Fertile Pyramids in a Land](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/), 1 Solution
 
 ## Installation (Not published yet)
 
