@@ -167,4 +167,12 @@ defmodule LeetCodeLibTest do
   test "test count pyramids" do
     assert LeetCodeLib.count_pyramids([[1, 1, 1], [1, 1, 1]]) == 2
   end
+
+  test "test longest subarray" do
+    assert LeetCodeLib.longest_subarray([3,5,1,3,1]) == 3
+  end
+
+  test "test minimum_cost" do
+    assert LeetCodeLib.minimum_cost([3,1,4], [4,6,6], 1) == 110
+  end
 end

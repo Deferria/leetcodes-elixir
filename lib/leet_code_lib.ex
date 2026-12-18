@@ -724,6 +724,42 @@ defmodule LeetCodeLib do
       end)
     end) |> Enum.map(& &1 |> Enum.sum()) |> Enum.sum()
   end
+
+  @doc """
+  This is the solution to the LeetCode problem 3738. Longest Nondecreasing Subarray after Replacing at Most One Element (the daily problem of 2026-12-16).
+  """
+  @spec longest_subarray(nums :: [integer]) :: integer
+  def longest_subarray(nums) do
+    [_head | tail] = nums
+    case tail do
+      [] -> 1
+      [_head | others] ->
+        c1 = Enum.zip(tail, nums) |> Enum.map(fn {x, y} -> x >= y end)
+        c2 = [false | Enum.zip(others, nums) |> Enum.map(fn {x, y} -> x >= y end)]
+        Enum.reduce(Enum.zip(c1, c2), [{1,1,1}], fn {b1, b2}, acc ->
+          [it | tails] = acc
+          tmp = it |> then(fn {e, a, r} -> if b1 do {e+1, a+1, r} else {1, 1, r} end end)
+          |> then(fn {e, a, r} -> if b2 do {e, max(a, elem(hd(tails), 0)+2), r} else {e, max(a, 2), r} end end)
+          |> then(fn {e, a, r} -> {e, a, max(r, max(a, max(elem(hd(acc), 0)+1, e)))} end)
+          [tmp | acc]
+        end) |> hd() |> elem(2)
+    end
+  end
+
+  @doc """
+  This is the solution to the LeetCode problem 3500. Minimum Cost to Devide Array into Subarrays (the daily problem of 2026-12-18).
+  """
+  @spec minimum_cost(nums :: [integer], cost :: [integer], k :: integer) :: integer
+  def minimum_cost(nums, cost, k) do
+    sum_v = Enum.scan(nums, fn val, acc -> val + acc end)
+    sum_c = Enum.scan(cost, fn val, acc -> val + acc end)
+    m = List.last(sum_c)
+    Enum.zip(sum_v, sum_c) |> Enum.reduce([0], fn {v, c}, dp ->
+      min_inner = Enum.reverse(dp) |> Enum.zip([0 | sum_c]) |> Enum.map(fn {dpj, cj} -> dpj - cj * (k + v) end) |> Enum.min()
+      dpi = min_inner + v * c + k * m
+      [dpi | dp]
+    end) |> hd()
+  end
 end
 
 defmodule ProductOfNumbers do
